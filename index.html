@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!-- ====================================================== -->
+    <!-- CONFIGURACIÓN -->
+    <!-- ====================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LUMEN | Para Eli 💜</title>
+
+    <meta name="description"
+          content="Un pequeño recorrido hecho especialmente para Eli.">
+
+    <!-- ====================================================== -->
+    <!-- FUENTES -->
+    <!-- ====================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- ====================================================== -->
+    <!-- ESTILOS -->
+    <!-- ====================================================== -->
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ====================================================== -->
+    <!-- FONDO -->
+    <!-- ====================================================== -->
+
+    <div id="background"></div>
+
+    <!-- ====================================================== -->
+    <!-- CONTENEDOR PRINCIPAL -->
+    <!-- ====================================================== -->
+
+    <main id="app">
+
+    <!-- ====================================================== -->
+    <!-- ESCENA 1 · BIENVENIDA -->
+    <!-- ====================================================== -->
+
+<section id="intro"
+         class="scene active">
+
+    <div class="lumen-header">
+
+        <div class="line"></div>
+
+        <span class="sparkle">
+
+            ✨
+
+        </span>
+
+        <h2 class="logo">
+
+            LUMEN
+
+        </h2>
+
+        <p class="subtitle">
+
+            Un recorrido de luz
+
+        </p>
+
+        <div class="line"></div>
+
+    </div>
+
+    <h1>
+
+        Para Eli 💜
+
+    </h1>
+
+    <p class="intro-text">
+
+        Hay personas que hacen más lindos los días
+        simplemente siendo ellas mismas.
+
+    </p>
+
+    <p class="intro-text">
+
+        Este pequeño recorrido fue creado
+        especialmente pensando en vos.
+
+    </p>
+
+    <button id="startButton">
+
+        Comenzar
+
+    </button>
+
+</section>
+    <!-- ====================================================== -->
+    <!-- ESCENA 2 · LIBRO CERRADO -->
+    <!-- ====================================================== -->
+
+<section id="closedBook" class="scene">
+    <div class="book-emoji">
+
+        📕
+
+    </div>
+
+    <h2>
+
+        Tengo algo para vos...
+
+    </h2>
+
+    <p>
+
+        No es un regalo enorme.
+
+        Pero sí está hecho con mucho cariño.
+
+    </p>
+
+    <button id="openBookButton">
+
+        Comenzar
+
+    </button>
+
+</section>
+<!-- ====================================================== -->
+<!-- ESCENA 3 · LIBRO ABIERTO -->
+<!-- ====================================================== -->
+
+<section id="openBook" class="scene">
+
+    <div class="book-emoji">
+
+        📖
+
+    </div>
+
+    <div class="book-content">
+
+        <h2>
+
+            Hola, Eli 💜
+
+        </h2>
+
+        <p>
+
+            Antes de empezar este pequeño recorrido...
+
+        </p>
+
+        <p>
+
+            Quería que supieras que cada palabra,
+            cada detalle y cada decisión fueron
+            pensados especialmente para vos.
+
+        </p>
+
+        <p>
+
+            No hace falta apurarse.
+
+            Solo disfrutá este momento.
+
+        </p>
+
+        <button id="continueButton">
+
+            Continuar
+
+        </button>
+
+    </div>
+
+</section>
+<!-- ====================================================== -->
+<!-- ESCENA 4 · ACERTIJO -->
+<!-- ====================================================== -->
+
+<section id="quiz" class="scene">
+
+    <h2>
+
+        Un pequeño desafío...
+
+    </h2>
+
+    <p>
+
+        Hay algo que, cuando aparece,
+        es muy difícil que los demás
+        no terminen sonriendo.
+
+        <br><br>
+
+        ¿Qué es?
+
+    </p>
+
+    <div class="answers">
+
+        <button class="wrong">
+
+            Un chiste
+
+        </button>
+
+        <button class="wrong">
+
+            Un regalo
+
+        </button>
+
+        <button id="correct">
+
+            Tu alegría
+
+        </button>
+
+        <button class="wrong">
+
+            La suerte
+
+        </button>
+
+    </div>
+
+    <p id="quizResult"></p>
+
+</section>
+<!-- ====================================================== -->
+<!-- ESCENA 5 · REFLEXIÓN -->
+<!-- ====================================================== -->
+
+<section id="reflection" class="scene">
+
+    <p class="reflection-small">
+
+        Una pequeña reflexión...
+
+    </p>
+
+    <h2 id="reflectionText">
+
+        Hay personas que hacen que los días
+        sean un poco más lindos sin siquiera
+        proponérselo.
+
+    </h2>
+
+    <p>
+
+        Y creo que vos sos una de ellas. 💜
+
+    </p>
+
+    <button id="continueReflection">
+
+        Continuar
+
+    </button>
+
+</section>
+<!-- ====================================================== -->
+<!-- ESCENA 6 · VERSÍCULO -->
+<!-- ====================================================== -->
+
+<section id="verse" class="scene">
+
+    <div class="verse-icon">
+
+        📖
+
+    </div>
+
+    <p class="verse-title">
+
+        Un versículo para vos
+
+    </p>
+
+    <h2>
+
+        Proverbios 17:22
+
+    </h2>
+
+    <p class="verse-text">
+
+        "El corazón alegre constituye buen remedio;
+        mas el espíritu triste seca los huesos."
+
+    </p>
+
+    <button id="continueVerse">
+
+        Continuar
+
+    </button>
+
+</section>
+<!-- ====================================================== -->
+<!-- ESCENA 7 · CARTA -->
+<!-- ====================================================== -->
+
+<section id="message" class="scene">
+
+    <h2>
+
+        Unas últimas palabras para vos 💜
+
+    </h2>
+
+    <div id="messageContainer">
+
+    </div>
+
+    <button id="nextParagraph">
+
+        Continuar leyendo
+
+    </button>
+
+</section>
+<!-- ====================================================== -->
+<!-- ESCENA 8 · FINAL -->
+<!-- ====================================================== -->
+
+<section id="ending" class="scene">
+
+    <div class="ending-icon">
+
+        ✨
+
+    </div>
+
+    <h2>
+
+        Gracias por llegar hasta el final
+
+    </h2>
+
+    <p>
+
+        Espero que este pequeño recorrido
+        te haya sacado una sonrisa.
+
+    </p>
+
+    <p>
+
+        Que Dios siga guiando cada uno de tus pasos,
+        fortalezca tu fe y nunca permita que pierdas
+        esa alegría tan especial que Él puso en vos.
+
+    </p>
+
+    <p>
+
+        Gracias por ser la persona que sos.
+
+    </p>
+
+    <h3>
+
+        Con mucho cariño,
+
+    </h3>
+
+    <h2>
+
+        — Benja Liendres
+
+    </h2>
+
+</section>
+
+    </main>
+
+    <!-- ====================================================== -->
+    <!-- SCRIPT -->
+    <!-- ====================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

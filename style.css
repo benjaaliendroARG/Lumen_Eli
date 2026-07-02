@@ -1,0 +1,552 @@
+/* ==========================================================
+                        LUMEN - ELI
+                    Base del Proyecto
+========================================================== */
+
+/* ==========================================================
+                        VARIABLES
+========================================================== */
+
+:root{
+
+    /* Fondo */
+
+    --background-1:#1D1230;
+    --background-2:#38205D;
+    --background-3:#5E37A6;
+
+    /* Tarjeta */
+
+    --card:#F5EEFF;
+
+    /* Colores principales */
+
+    --primary:#B37DFF;
+    --secondary:#9458F0;
+    --accent:#D8BEFF;
+
+    /* Texto */
+
+    --text:#35294A;
+
+    /* Sombras */
+
+    --shadow:0 25px 80px rgba(0,0,0,.45);
+
+}
+
+/* ==========================================================
+                        RESET
+========================================================== */
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    color:var(--text);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(180,120,255,.18),
+            transparent 45%
+        ),
+
+        linear-gradient(
+            140deg,
+            var(--background-1),
+            var(--background-2),
+            var(--background-3)
+        );
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+/* ==========================================================
+                    CONTENEDOR
+========================================================== */
+
+#app{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px 20px;
+
+}
+
+/* ==========================================================
+                    ESCENAS
+========================================================== */
+
+.scene{
+
+    display:none;
+
+    width:100%;
+
+    max-width:760px;
+
+    background:var(--card);
+
+    border-radius:30px;
+
+    padding:55px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+
+}
+
+.scene.active{
+
+    display:block;
+
+}
+/* ==========================================================
+                        TIPOGRAFÍA
+========================================================== */
+
+h1{
+    font-size:3.3rem;
+}
+
+h2{
+    font-size:2.6rem;
+}
+
+h3{
+    font-size:1.5rem;
+}
+
+p{
+    font-size:1.1rem;
+    line-height:1.9;
+}
+/* ==========================================================
+                        BOTONES
+========================================================== */
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:15px 34px;
+
+    border-radius:999px;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:var(--secondary);
+
+    transform:translateY(-3px);
+
+    transform:translateY(-3px);
+    
+    box-shadow:0 12px 30px rgba(0,0,0,.20);
+
+}
+
+/* ==========================================================
+                        ICONOS
+========================================================== */
+
+.intro-icon{
+
+    display:block;
+
+    font-size:3rem;
+
+    margin-bottom:18px;
+
+}
+
+.book-emoji{
+
+    font-size:5rem;
+
+    margin-bottom:20px;
+
+}
+/* ==========================================================
+                    MOBILE FIRST
+========================================================== */
+
+@media (max-width:600px){
+
+    #app{
+
+        padding:20px 15px;
+
+    }
+
+    .scene{
+
+        padding:28px 22px;
+
+    }
+
+    h1{
+        font-size:2.6rem;
+    }
+
+    h2{
+        font-size:2.2rem;
+    }
+
+    h3{
+     font-size:1.25rem;
+    }
+
+    p{
+        font-size:1.05rem;
+    }
+
+    button{
+
+        width:100%;
+
+    }
+
+}
+/* ==========================================================
+                    IDENTIDAD LUMEN
+========================================================== */
+
+.lumen-header{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:35px;
+
+}
+
+
+
+.sparkle{
+
+    font-size:2.3rem;
+
+}
+
+.logo{
+
+    margin:0;
+
+    font-size:3.2rem;
+
+    letter-spacing:10px;
+
+    color:var(--secondary);
+
+    text-shadow:
+
+        0 0 8px rgba(180,120,255,.25),
+
+        0 0 20px rgba(180,120,255,.15);
+
+}
+.subtitle{
+
+    margin:0;
+
+    font-size:.95rem;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    opacity:.7;
+
+}
+
+.intro-text{
+
+    max-width:520px;
+
+    margin:auto;
+
+    margin-bottom:22px;
+
+}
+/* ==========================================================
+                    LÍNEAS DECORATIVAS
+========================================================== */
+
+.line{
+
+    width:220px;
+
+    height:2px;
+
+    margin:8px 0;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        to right,
+        transparent,
+        var(--primary),
+        transparent
+    );
+
+}
+/* ==========================================================
+                    LIBRO ABIERTO
+========================================================== */
+
+.book-content{
+
+    max-width:520px;
+
+    margin:auto;
+
+}
+
+.book-content h2{
+
+    margin-bottom:25px;
+
+}
+
+.book-content p{
+
+    margin-bottom:18px;
+
+    line-height:1.9;
+
+}
+
+.book-emoji{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+}
+.book-emoji{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+    transition:.35s;
+
+}
+
+.book-emoji:hover{
+
+    transform:scale(1.08) rotate(-4deg);
+
+}
+/* ==========================================================
+                    ANIMACIÓN DE ESCENAS
+========================================================== */
+
+@keyframes fadeScene{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px) scale(.96);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+.scene.active{
+
+    animation:fadeScene .7s ease;
+
+}
+/* ==========================================================
+                        ACERTIJO
+========================================================== */
+
+.answers{
+
+    display:grid;
+
+    gap:15px;
+
+    margin-top:30px;
+
+}
+
+#quizResult{
+
+    min-height:40px;
+
+    margin-top:25px;
+
+    font-weight:600;
+
+}
+
+.correct{
+
+    color:#7B4DD8;
+
+}
+
+.incorrect{
+
+    color:#C74B6C;
+
+}
+/* ==========================================================
+                    REFLEXIÓN
+========================================================== */
+
+.reflection-small{
+
+    opacity:.65;
+
+    margin-bottom:20px;
+
+    letter-spacing:1px;
+
+}
+
+#reflectionText{
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+
+}
+/* ==========================================================
+                        VERSÍCULO
+========================================================== */
+
+.verse-icon{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+}
+
+.verse-title{
+
+    opacity:.7;
+
+    letter-spacing:1px;
+
+    margin-bottom:15px;
+
+}
+
+.verse-text{
+
+    line-height:1.9;
+
+    margin:30px auto;
+
+    max-width:520px;
+
+    font-style:italic;
+
+}
+/* ==========================================================
+                        CARTA
+========================================================== */
+
+#messageContainer{
+
+    text-align:left;
+
+    line-height:1.9;
+
+    margin:35px 0;
+
+    min-height:220px;
+
+}
+
+#messageContainer p{
+
+    margin-bottom:20px;
+
+}
+/* ==========================================================
+                        PANTALLA FINAL
+========================================================== */
+
+.ending-icon{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+}
+
+#ending h2{
+
+    margin-bottom:25px;
+
+}
+
+#ending p{
+
+    line-height:1.8;
+
+    margin-bottom:20px;
+
+}
