@@ -1,32 +1,48 @@
 // ==========================================================
-// LUMEN - ELI
+// LUMEN
+// Proyecto 02 · Eli
 // Script principal
 // ==========================================================
 
-// =========================
+// ==========================================================
 // ESCENAS
-// =========================
+// ==========================================================
 
 const scenes = document.querySelectorAll(".scene");
 
-// =========================
+// ==========================================================
 // BOTONES
-// =========================
+// ==========================================================
 
 const startButton = document.getElementById("startButton");
-const openBookButton = document.getElementById("openBookButton");
-const continueReflection = document.getElementById("continueReflection");
-const continueVerse = document.getElementById("continueVerse");
 
-openBookButton.onclick = () => {
+const openStarButton = document.getElementById("openStarButton");
 
-    alert("La siguiente escena llegará en el próximo paso 😄");
+const continueButton = document.getElementById("continueButton");
 
-};
+const continueReflectionButton = document.getElementById("continueReflectionButton");
 
-// =========================
-// CAMBIAR ESCENA
-// =========================
+const continueVerseButton = document.getElementById("continueVerseButton");
+
+const nextParagraphButton = document.getElementById("nextParagraphButton");
+
+const lastButton = document.getElementById("lastButton");
+
+// ==========================================================
+// ELEMENTOS
+// ==========================================================
+
+const messageContainer = document.getElementById("messageContainer");
+
+const lastMessage = document.getElementById("lastMessage");
+
+const endingText = document.getElementById("endingText");
+
+const signature = document.getElementById("signature");
+
+// ==========================================================
+// CAMBIO DE ESCENAS
+// ==========================================================
 
 function showScene(id){
 
@@ -36,54 +52,76 @@ function showScene(id){
 
     });
 
-    document.getElementById(id).classList.add("active");
+    const target = document.getElementById(id);
+
+    if(target){
+
+        target.classList.add("active");
+
+    }
 
 }
 
-// =========================
-// EVENTOS
-// =========================
+// ==========================================================
+// NAVEGACIÓN
+// ==========================================================
 
 startButton.onclick=()=>{
 
-    showScene("closedBook");
+    showScene("star");
 
 };
 
-openBookButton.onclick = ()=>{
+openStarButton.onclick=()=>{
 
-    showScene("openBook");
-
-};
-const continueButton = document.getElementById("continueButton");
-
-continueButton.onclick = ()=>{
-
-    showScene("quiz");
+    showScene("welcome");
 
 };
-continueReflection.onclick=()=>{
+
+continueButton.onclick=()=>{
+
+    showScene("challenge");
+
+};
+
+continueReflectionButton.onclick=()=>{
 
     showScene("verse");
 
 };
+
+continueVerseButton.onclick=()=>{
+
+    showScene("message");
+
+    startLetter();
+
+};
+
+lastButton.onclick=()=>{
+
+    showScene("ending");
+
+    startEnding();
+
+};
 // ==========================================================
-// ACERTIJO
+// DESAFÍO
 // ==========================================================
 
-const quizResult = document.getElementById("quizResult");
-
-const wrongAnswers = document.querySelectorAll(".wrong");
+const challengeResult = document.getElementById("challengeResult");
 
 const correctAnswer = document.getElementById("correct");
+
+const wrongAnswers = document.querySelectorAll(".wrong");
 
 wrongAnswers.forEach(button=>{
 
     button.onclick=()=>{
 
-        quizResult.className="incorrect";
+        challengeResult.textContent="⭐ Esa no es la respuesta correcta. Intentá nuevamente.";
 
-        quizResult.textContent="❌ Mmm... no era esa. Probá otra vez.";
+        challengeResult.className="incorrect";
 
     };
 
@@ -91,30 +129,21 @@ wrongAnswers.forEach(button=>{
 
 correctAnswer.onclick=()=>{
 
-    quizResult.className="correct";
+    challengeResult.textContent="✨ Exactamente. El amor de Dios es la luz que más puede transformar una vida.";
 
-    quizResult.textContent="💜 ¡Exacto! Tu alegría hace que cualquier lugar se sienta un poquito mejor.";
+    challengeResult.className="correct";
 
     setTimeout(()=>{
 
-       showScene("reflection");
+        showScene("reflection");
 
-    },2500);
-
-};
-continueVerse.onclick = ()=>{
-
-    showScene("message");
-
-    startLetter();
+    },2200);
 
 };
+
 // ==========================================================
 // CARTA
 // ==========================================================
-
-const messageContainer = document.getElementById("messageContainer");
-const nextParagraph = document.getElementById("nextParagraph");
 
 const paragraphs = [
 
@@ -142,49 +171,51 @@ let currentParagraph = 0;
 
 function startLetter(){
 
-    currentParagraph = 0;
+    messageContainer.innerHTML="";
 
-    messageContainer.innerHTML = "";
+    lastMessage.style.display="none";
 
-    nextParagraph.style.display = "inline-block";
+    lastButton.style.display="none";
 
-    showNextParagraph();
+    nextParagraphButton.style.display="inline-block";
+
+    currentParagraph=0;
+
+    showParagraph();
 
 }
 
-function showNextParagraph(){
+function showParagraph(){
 
-    if(currentParagraph >= paragraphs.length){
+    if(currentParagraph>=paragraphs.length){
 
-        nextParagraph.textContent = "Una última cosa...";
+        nextParagraphButton.style.display="none";
 
-        nextParagraph.onclick = ()=>{
+        lastMessage.style.display="block";
 
-            showScene("ending");
-
-        };
+        lastButton.style.display="inline-block";
 
         return;
 
     }
 
-    const p = document.createElement("p");
+    const p=document.createElement("p");
 
-    p.textContent = paragraphs[currentParagraph];
+    p.textContent=paragraphs[currentParagraph];
 
-    p.style.opacity = "0";
+    p.style.opacity="0";
 
-    p.style.transform = "translateY(15px)";
+    p.style.transform="translateY(20px)";
 
-    p.style.transition = ".5s";
+    p.style.transition=".7s";
 
     messageContainer.appendChild(p);
 
     setTimeout(()=>{
 
-        p.style.opacity = "1";
+        p.style.opacity="1";
 
-        p.style.transform = "translateY(0)";
+        p.style.transform="translateY(0)";
 
     },100);
 
@@ -192,4 +223,43 @@ function showNextParagraph(){
 
 }
 
-nextParagraph.onclick = showNextParagraph;
+nextParagraphButton.onclick=()=>{
+
+    showParagraph();
+
+};
+// ==========================================================
+// DESPEDIDA
+// ==========================================================
+
+function startEnding(){
+
+    endingText.style.opacity="0";
+
+    signature.style.opacity="0";
+
+    endingText.style.transform="translateY(20px)";
+
+    signature.style.transform="translateY(20px)";
+
+    setTimeout(()=>{
+
+        endingText.style.transition=".8s";
+
+        endingText.style.opacity="1";
+
+        endingText.style.transform="translateY(0)";
+
+    },200);
+
+    setTimeout(()=>{
+
+        signature.style.transition=".8s";
+
+        signature.style.opacity="1";
+
+        signature.style.transform="translateY(0)";
+
+    },1000);
+
+}
